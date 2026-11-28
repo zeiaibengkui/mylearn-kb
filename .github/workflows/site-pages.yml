@@ -4,51 +4,51 @@
 name: Deploy site (VitePress)
 
 on:
-  push:
-    branches: [main]
-  workflow_dispatch:
+    push:
+        branches: [main]
+    workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+    contents: read
+    pages: write
+    id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+    group: pages
+    cancel-in-progress: true
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-      - run: pnpm install
-      - name: Build the site
-        env:
-          # this site is served from the custom domain's root (chunl.ai), so
-          # the base is "/" — repo sites served under /<repo>/ would set
-          # /${{ github.event.repository.name }}/ here instead (and
-          # <user>.github.io names are normalized to "/" by the config)
-          MYLEARN_BASE: /
-          # canonical origin + <html lang>: enable og/canonical/sitemap/robots
-          # (the custom domain chunl.ai is used at both alias hosts)
-          MYLEARN_SITE_URL: https://chunl.ai
-          MYLEARN_LANG: zh-CN
-        run: pnpm exec vitepress build .
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .vitepress/dist
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: pnpm/action-setup@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 26
+                  cache: pnpm
+            - run: pnpm install
+            - name: Build the site
+              env:
+                  # this site is served from the custom domain's root (chunl.ai), so
+                  # the base is "/" — repo sites served under /<repo>/ would set
+                  # /${{ github.event.repository.name }}/ here instead (and
+                  # <user>.github.io names are normalized to "/" by the config)
+                  MYLEARN_BASE: /
+                  # canonical origin + <html lang>: enable og/canonical/sitemap/robots
+                  # (the custom domain chunl.ai is used at both alias hosts)
+                  MYLEARN_SITE_URL: https://chunl.ai
+                  MYLEARN_LANG: zh-CN
+              run: pnpm exec vitepress build .
+            - uses: actions/upload-pages-artifact@v3
+              with:
+                  path: .vitepress/dist
+    deploy:
+        needs: build
+        runs-on: ubuntu-latest
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - id: deployment
+              uses: actions/deploy-pages@v4
