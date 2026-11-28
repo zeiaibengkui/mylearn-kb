@@ -84,16 +84,24 @@ const themeConfig: DefaultTheme.Config & { giscus?: GiscusConfig } = {
     ],
     sidebar: buildSidebar(process.cwd()),
     outline: { level: [2, 3] },
-    search: { provider: "local" },
+    search: {
+        provider: "local",
+        options: {
+            miniSearch: {
+                searchOptions: { fuzzy: false },
+            },
+        },
+    },
     // sidebar entries auto-follow the notes tree; only set explicit
     // values if you want a fixed order or extra top-level links
     docFooter: { prev: "Previous", next: "Next" },
-    // this KB's giscus ids (https://giscus.app); threads are keyed by og:title,
-    // which every page carries. Set MYLEARN_GISCUS in the environment to
-    // override (the generic template reads it and stays project-agnostic).
+    // this KB's giscus ids (https://giscus.app); threads are keyed by route so
+    // duplicate or missing page titles cannot merge comment sections. Set
+    // MYLEARN_GISCUS in the environment to override (the generic template reads
+    // it and stays project-agnostic).
     giscus: giscusConfig({
         MYLEARN_GISCUS: "zeiaibengkui/mylearn-kb,R_kgDOUPPgIw,General,DIC_kwDOUPPgI84DFcWJ",
-        MYLEARN_GISCUS_MAPPING: "og:title",
+        MYLEARN_GISCUS_MAPPING: "pathname",
         MYLEARN_LANG: process.env.MYLEARN_LANG ?? "zh-CN",
     }),
 };
@@ -125,8 +133,7 @@ export default defineConfig({
     },
     themeConfig,
     transformHead: ({ page, title, description }) => {
-        // og:title is emitted unconditionally — it is cheap and giscus's
-        // og:title mapping reads it (see MYLEARN_GISCUS_MAPPING)
+        // og:title is emitted unconditionally as standard page metadata
         const tags: HeadConfig[] = [["meta", { property: "og:title", content: title }]];
         // canonical + remaining Open Graph — with a custom domain both alias
         // hosts rewrite to one canonical origin, so the duplicates stay harmless
