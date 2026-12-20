@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797738180557,
+  "updatedAt": 1797744116786,
   "files": {
     "course/高二数学限时练/problem.md": {
       "mtimeMs": 1797738179037.383,
@@ -1352,6 +1352,10 @@
     "notes/ML/高级技巧/降维.md": {
       "mtimeMs": 1789228165249.3145,
       "hash": "a82743dcd269e3f28aa349d6784221fe2520150fd24f311cb261395c9d85bb88"
+    },
+    "notes/OI/indexing.md": {
+      "mtimeMs": 1797744107464.0505,
+      "hash": "1e5298bc04f72466d7ab5a243441a9e0c88779011866a5a85ff0467c2b05339e"
     },
     "notes/OI/图论/graph.md": {
       "mtimeMs": 1790910842011.8232,
