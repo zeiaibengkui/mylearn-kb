@@ -1,6 +1,6 @@
 ---
-title: Relation graph
-description: How the notes in this knowledge base refer to one another
+title: Knowledge map
+description: Files and their Markdown heading structure as a mind map
 outline: false
 aside: false
 ---
@@ -9,9 +9,9 @@ aside: false
 import RelationGraph from "./.vitepress/theme/RelationGraph.vue";
 </script>
 
-# Relation graph
+# Knowledge map
 
-Which notes point at which. Categories group their problems; heavier arrows are
-references a note makes to another one.
+Every Markdown file is rooted at its first-level heading. Nested headings,
+lists, and paragraph notes connect from there like a Markmap.
 
 <RelationGraph />

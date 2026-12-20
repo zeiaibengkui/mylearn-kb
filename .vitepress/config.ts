@@ -4,8 +4,8 @@
 // scripts or the CI workflow) — the sidebar walker uses process.cwd().
 //
 // Two extra pages are generated from the tree itself: /timeline (every note by
-// date, from the file mtimes) and /graph (notes as nodes, references as edges,
-// cytoscape). Both are data loaders — see timeline.data.ts / graph.data.ts.
+// date, from the file mtimes) and /graph (file headings as a Markmap). Both
+// are data loaders — see timeline.data.ts / graph.data.ts.
 //
 // GitHub Pages: repo sites live under /<repo>/ — the scaffolded workflow
 // sets MYLEARN_BASE to /<git repo name>/; user sites (<user>.github.io)

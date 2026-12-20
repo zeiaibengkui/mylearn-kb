@@ -1,161 +1,140 @@
-// Data for /graph: notes as nodes, references between them as edges.
-//
-//   group edges  — a category (or a notes/ top-level dir) points at its notes,
-//                  so the graph reads as clusters instead of loose dots
-//   ref edges    — one note mentions another: a Luogu pid in the statement
-//                  ("见 [P3049](https://www.luogu.com.cn/problem/P3049)") or a
-//                  relative markdown link. Pids with no note here become
-//                  `external` nodes that link back to Luogu.
-//
-// Composed at build time (Node), rendered client-side by RelationGraph.vue.
+// Data for /graph. Every Markdown file becomes an H1-rooted Markmap branch,
+// with nested headings and list items preserved as connected nodes.
 
-import fs from "node:fs";
-import path from "node:path";
+import { parse, type ParseResult } from "@markmap/parse";
 import { defineLoader } from "vitepress";
 import { collectNotes, readBody, type NoteEntry } from "./notes.ts";
 
-export interface GraphNode {
-    id: string;
-    label: string;
-    kind: "problem" | "note" | "category" | "external";
-    /** hub name for categories, or the note's own group */
-    group: string;
-    /** site route (base-less); external nodes carry an absolute Luogu URL */
-    url?: string;
-    /** degree — drives node size in the layout */
-    degree: number;
+export type MindmapNode = ParseResult["root"];
+
+export interface GraphFile {
+    nodeId: string;
+    title: string;
+    url: string;
 }
 
-export interface GraphEdge {
-    source: string;
-    target: string;
-    kind: "group" | "ref";
-}
-
-declare const data: { nodes: GraphNode[]; edges: GraphEdge[] };
+declare const data: {
+    mindmap: MindmapNode;
+    files: GraphFile[];
+    generatedAt: number;
+};
 export { data };
 
-const luoguProblemRe = /luogu\.com\.cn\/problem\/([A-Za-z0-9_]+)/g;
-const relativeLinkRe = /\]\((?!https?:|mailto:|#)([^)\s]+)\)/g;
-
-/** the note's own pid, from its title ("P2748 [USACO16OPEN] …" → "P2748").
- *  No pid shape check: AT_dp_u has no digit, and only an exact match against a
- *  pid taken out of a Luogu URL can ever be looked up in this map anyway. */
-function ownPid(entry: NoteEntry): string {
-    return entry.title.split(/\s+/)[0];
+function textContent(value: string): MindmapNode["content"] {
+    return [{ type: "text", value }];
 }
 
-/** every markdown file in the note's own directory: the explanation and the
- *  archived solutions refer to other problems just as often as the statement */
-function noteText(file: string): string {
-    const dir = path.dirname(file);
-    return fs
-        .readdirSync(dir)
-        .filter((e) => e.toLowerCase().endsWith(".md"))
-        .sort()
-        .map((e) => readBody(path.join(dir, e)))
-        .join("\n\n");
+function linkContent(url: string, children: MindmapNode["content"]): MindmapNode["content"] {
+    return [{ type: "link", url, children }];
 }
 
-/** pids referenced in a body, plus its relative links; fenced blocks are
- *  sample data, not prose, so they never count as a reference */
-function references(body: string): { pids: string[]; links: string[] } {
-    const clean = body.replace(/```[\s\S]*?```/g, "");
-    const pids = [...clean.matchAll(luoguProblemRe)].map((m) => m[1]);
-    const links = [...clean.matchAll(relativeLinkRe)].map((m) => m[1]);
-    return { pids: [...new Set(pids)], links: [...new Set(links)] };
-}
-
-/** absolute path a relative markdown link points at ("" when it cannot be
- *  read as a path — a broken link must not fail the build) */
-function resolveLink(from: string, link: string): string {
-    try {
-        return path.resolve(path.dirname(from), decodeURIComponent(link.replace(/[?#].*$/, "")));
-    } catch {
-        return "";
+function nodeId(prefix: string, value: string): string {
+    let hash = 2166136261;
+    for (const char of value) {
+        hash ^= char.codePointAt(0) ?? 0;
+        hash = Math.imul(hash, 16777619);
     }
+    return `${prefix}-${(hash >>> 0).toString(36)}`;
+}
+
+function headingDepth(node: MindmapNode): number {
+    return typeof node.data.depth === "number" ? node.data.depth : 0;
+}
+
+function inlineText(items: MindmapNode["content"]): string {
+    return items
+        .map((item) => {
+            if ("value" in item && typeof item.value === "string") return item.value;
+            if ("children" in item) return inlineText(item.children as MindmapNode["content"]);
+            return "";
+        })
+        .join("");
+}
+
+function plainText(node: MindmapNode): string {
+    return inlineText(node.content).trim();
+}
+
+function fileBranch(entry: NoteEntry, id: string): MindmapNode {
+    const parsed = parse(readBody(entry.file)).root;
+    let label = entry.title;
+    let children = parsed.children;
+    let notes = parsed.notes;
+
+    if (parsed.type === "heading" && headingDepth(parsed) === 1) {
+        label = plainText(parsed) || entry.title;
+        children = parsed.children;
+        notes = parsed.notes;
+    } else if (parsed.type === "root") {
+        const h1 = parsed.children.find(
+            (node) => node.type === "heading" && headingDepth(node) === 1
+        );
+        if (h1) {
+            label = plainText(h1) || entry.title;
+            children = h1.children;
+            notes = h1.notes;
+        }
+    } else {
+        children = [parsed];
+        notes = [];
+    }
+
+    return {
+        id,
+        type: "heading",
+        content: linkContent(entry.url, textContent(label)),
+        notes,
+        data: {
+            depth: 2,
+            mylearnFile: true,
+            mylearnKind: entry.kind,
+            mylearnUrl: entry.url,
+            mylearnTitle: entry.title,
+        },
+        children,
+    };
 }
 
 export default defineLoader({
     watch: ["problems/**/*.md", "notes/**/*.md"],
-    load(): { nodes: GraphNode[]; edges: GraphEdge[] } {
-        const root = process.cwd();
-        const entries = collectNotes(root);
-        const nodes = new Map<string, GraphNode>();
-        const edges: GraphEdge[] = [];
-
-        const nodeId = (entry: NoteEntry) => `note:${entry.rel}`;
-        const addNode = (node: GraphNode) => {
-            if (!nodes.has(node.id)) nodes.set(node.id, node);
+    load(): {
+        mindmap: MindmapNode;
+        files: GraphFile[];
+        generatedAt: number;
+    } {
+        const root: MindmapNode = {
+            id: "root",
+            type: "root",
+            content: textContent("myLearn"),
+            notes: [],
+            data: {},
+            children: [],
         };
-        const addEdge = (source: string, target: string, kind: GraphEdge["kind"]) => {
-            if (source !== target) edges.push({ source, target, kind });
-        };
+        const groups = new Map<string, MindmapNode>();
+        const files: GraphFile[] = [];
 
-        // every note, plus a hub per category / notes/ top-level dir
-        for (const entry of entries) {
-            addNode({
-                id: nodeId(entry),
-                label: entry.title,
-                kind: entry.kind,
-                group: entry.group,
-                url: entry.url,
-                degree: 0,
-            });
-            addNode({
-                id: `group:${entry.group}`,
-                label: entry.group,
-                kind: "category",
-                group: entry.group,
-                degree: 0,
-            });
-            addEdge(`group:${entry.group}`, nodeId(entry), "group");
-        }
-
-        // pid → note, and every page a relative link can resolve to
-        const byPid = new Map<string, NoteEntry>();
-        const byFile = new Map<string, NoteEntry>();
-        for (const entry of entries) {
-            byPid.set(ownPid(entry).toLowerCase(), entry);
-            byFile.set(entry.file, entry);
-            // a note that *is* its directory (problem.md / index.md) owns the
-            // dir route too, so ../foo/ and ../foo/index.md both resolve
-            const base = path.basename(entry.file, ".md").toLowerCase();
-            if (base === "problem" || base === "index") byFile.set(path.dirname(entry.file), entry);
-        }
-
-        for (const entry of entries) {
-            const { pids, links } = references(noteText(entry.file));
-            for (const pid of pids) {
-                // the statement's own header link
-                if (pid.toLowerCase() === ownPid(entry).toLowerCase()) continue;
-                const target = byPid.get(pid.toLowerCase());
-                if (target) {
-                    addEdge(nodeId(entry), nodeId(target), "ref");
-                } else {
-                    const id = `ext:${pid}`;
-                    addNode({
-                        id,
-                        label: pid,
-                        kind: "external",
-                        group: "external",
-                        url: `https://www.luogu.com.cn/problem/${pid}`,
-                        degree: 0,
-                    });
-                    addEdge(nodeId(entry), id, "ref");
-                }
+        for (const entry of collectNotes(process.cwd())) {
+            const groupKey = `${entry.kind}:${entry.group}`;
+            let group = groups.get(groupKey);
+            if (!group) {
+                group = {
+                    id: nodeId("group", groupKey),
+                    type: "heading",
+                    content: textContent(entry.group),
+                    notes: [],
+                    data: { depth: 1, mylearnGroup: groupKey },
+                    children: [],
+                };
+                groups.set(groupKey, group);
+                root.children.push(group);
             }
-            for (const link of links) {
-                const target = byFile.get(resolveLink(entry.file, link));
-                if (target) addEdge(nodeId(entry), nodeId(target), "ref");
-            }
+
+            const fileId = nodeId("file", entry.rel);
+            const branch = fileBranch(entry, fileId);
+            group.children.push(branch);
+            files.push({ nodeId: fileId, title: entry.title, url: entry.url });
         }
 
-        for (const edge of edges) {
-            nodes.get(edge.source)!.degree++;
-            nodes.get(edge.target)!.degree++;
-        }
-
-        return { nodes: [...nodes.values()], edges };
+        return { mindmap: root, files, generatedAt: Date.now() };
     },
 });

@@ -2,7 +2,7 @@
 // Draws the ```mermaid blocks (../markdown.ts ships them as
 // `<pre class="mermaid">`). mermaid is a multi-MB library, so it is fetched
 // from the CDN on demand (./vendor.ts) — and only by pages that actually carry
-// a diagram, the same trick as the relation graph's cytoscape. Until it arrives
+// a diagram. Until it arrives
 // — and if the CDN is unreachable — the reader sees the diagram source, which
 // is the graceful half of the trade.
 //
