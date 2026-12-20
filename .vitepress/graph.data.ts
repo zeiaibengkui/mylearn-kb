@@ -2,6 +2,7 @@
 // with nested headings and list items preserved as connected nodes.
 
 import { parse, type ParseResult } from "@markmap/parse";
+import { remarkMath } from "@markmap/plugin-math";
 import { defineLoader } from "vitepress";
 import { collectNotes, readBody, type NoteEntry } from "./notes.ts";
 
@@ -55,8 +56,16 @@ function plainText(node: MindmapNode): string {
     return inlineText(node.content).trim();
 }
 
+function scopeNodeIds(node: MindmapNode, scope: string): MindmapNode {
+    return {
+        ...node,
+        id: `${scope}-${node.id}`,
+        children: node.children.map((child) => scopeNodeIds(child, scope)),
+    };
+}
+
 function fileBranch(entry: NoteEntry, id: string): MindmapNode {
-    const parsed = parse(readBody(entry.file)).root;
+    const parsed = parse(readBody(entry.file), { plugins: [remarkMath] }).root;
     let label = entry.title;
     let children = parsed.children;
     let notes = parsed.notes;
@@ -91,8 +100,20 @@ function fileBranch(entry: NoteEntry, id: string): MindmapNode {
             mylearnUrl: entry.url,
             mylearnTitle: entry.title,
         },
-        children,
+        children: children.map((child) => scopeNodeIds(child, id)),
     };
+}
+
+function assertUniqueIds(root: MindmapNode): void {
+    const seen = new Set<string>();
+    const visit = (node: MindmapNode): void => {
+        if (seen.has(node.id)) {
+            throw new Error(`Duplicate Markmap node id: ${node.id}`);
+        }
+        seen.add(node.id);
+        for (const child of node.children) visit(child);
+    };
+    visit(root);
 }
 
 export default defineLoader({
@@ -129,12 +150,13 @@ export default defineLoader({
                 root.children.push(group);
             }
 
-            const fileId = nodeId("file", entry.rel);
+            const fileId = `file-${files.length.toString(36)}-${nodeId("file", entry.rel).slice(5)}`;
             const branch = fileBranch(entry, fileId);
             group.children.push(branch);
             files.push({ nodeId: fileId, title: entry.title, url: entry.url });
         }
 
+        assertUniqueIds(root);
         return { mindmap: root, files, generatedAt: Date.now() };
     },
 });

@@ -4,6 +4,7 @@
 // rest of the site never pays for its bundle.
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useData, withBase } from "vitepress";
+import "d3-transition";
 import type { Markmap as MarkmapInstance, ViewOptions } from "@markmap/view";
 import { data, type MindmapNode } from "../graph.data";
 
@@ -26,6 +27,7 @@ const failed = ref(false);
 
 let markmap: MarkmapInstance | undefined;
 let removeLinkHandler: (() => void) | undefined;
+let contentPlugins: NonNullable<ViewOptions["plugins"]> = [];
 
 function prepareNode(node: MindmapNode): MindmapNode {
     return {
@@ -39,13 +41,13 @@ function prepareNode(node: MindmapNode): MindmapNode {
 
 function viewOptions(resolve: typeof import("@markmap/view").resolveViewOptions): ViewOptions {
     const { options } = resolve(
-        {},
+        { plugins: contentPlugins },
         {
             theme: "classic",
             layout: "tree",
             colorScheme: isDark.value ? "dark" : "light",
             color: BRANCH_COLORS,
-            foldLevel: 3,
+            foldLevel: 1,
             levelGap: 86,
             siblingGap: 7,
             fitPadding: 36,
@@ -62,7 +64,16 @@ async function mount() {
 
     let view: typeof import("@markmap/view");
     try {
-        view = await import("@markmap/view");
+        const [viewModule, mathModule, renderModule] = await Promise.all([
+            import("@markmap/view"),
+            import("@markmap/plugin-math"),
+            import("@markmap/render"),
+        ]);
+        view = viewModule;
+        contentPlugins = [
+            ...renderModule.defaultContentPlugins,
+            mathModule.mathContent,
+        ];
     } catch {
         failed.value = true;
         return;
@@ -73,6 +84,14 @@ async function mount() {
         prepareNode(data.mindmap),
         viewOptions(view.resolveViewOptions)
     );
+    const normalizeLinks = () => {
+        host.value?.querySelectorAll<HTMLAnchorElement>('a[target="_blank"]').forEach((link) => {
+            const url = new URL(link.href, window.location.href);
+            if (url.origin === window.location.origin) link.removeAttribute("target");
+        });
+    };
+    markmap.on("render", normalizeLinks);
+    normalizeLinks();
 
     const intercept = (event: MouseEvent) => {
         if (!markmap) return;
@@ -99,7 +118,7 @@ function expandAll() {
 }
 
 function showFiles() {
-    markmap?.foldToLevel(2);
+    markmap?.foldToLevel(1);
 }
 
 onMounted(mount);
@@ -130,7 +149,7 @@ watch(isDark, () => {
                 <button class="rg-btn" title="Zoom in" @click="markmap?.zoomIn()">＋</button>
                 <button class="rg-btn" title="Zoom out" @click="markmap?.zoomOut()">－</button>
                 <button class="rg-btn" title="Fit map" @click="fit">Fit</button>
-                <button class="rg-btn" title="Fold branches to file nodes" @click="showFiles">
+                <button class="rg-btn" title="Collapse to group branches" @click="showFiles">
                     Fold
                 </button>
                 <button class="rg-btn" title="Unfold all branches" @click="expandAll">Unfold</button>
@@ -144,10 +163,6 @@ watch(isDark, () => {
             </p>
         </div>
 
-        <p class="rg-hint">
-            Each file starts at its H1 · click circles to fold headings · click the underline to open
-            a file · paragraph notes appear as dots.
-        </p>
     </div>
 </template>
 
@@ -230,9 +245,4 @@ watch(isDark, () => {
     font-size: 0.85rem;
 }
 
-.rg-hint {
-    margin-top: 0.75rem;
-    color: var(--vp-c-text-3);
-    font-size: 0.8rem;
-}
 </style>

@@ -10,7 +10,10 @@
     },
     "devDependencies": {
         "@markmap/parse": "^1.1.2",
+        "@markmap/plugin-math": "^1.1.2",
+        "@markmap/render": "^1.1.2",
         "@markmap/view": "^1.1.2",
+        "d3-transition": "3.0.1",
         "markdown-it-mathjax3": "^4.0.0",
         "mermaid": "^12.0.0",
         "vitepress": "^1.6.4"

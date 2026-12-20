@@ -1,10 +1,8 @@
 ---
 layout: home
+pageClass: home-morph-page
 
 hero:
-  name: Chunlai Li
-  text: Algorithmic problem solving × machine learning
-  tagline: A personal knowledge base — problems, notes, and essays
   actions:
     - theme: brand
       text: Recent Articles

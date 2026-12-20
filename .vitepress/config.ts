@@ -147,6 +147,7 @@ export default defineConfig({
     // favicon keeps working under a sub-path base too.
     head: siteHead,
     markdown: {
+        headers: true,
         math: true, // $…$ / $$…$$ via markdown-it-mathjax3
         config: configureMarkdown, // space-padded math + ```mermaid blocks
     },

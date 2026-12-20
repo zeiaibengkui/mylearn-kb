@@ -2,6 +2,38 @@
    Note bodies are competitive-programming notes — keep sample blocks
    monospaced and roomy. */
 
+:root {
+    --vp-c-brand-1: #9a470b;
+    --vp-c-brand-2: #ad520c;
+    --vp-c-brand-3: #c45d0d;
+    --vp-c-brand-soft: rgba(234, 88, 12, 0.14);
+}
+
+.dark {
+    --vp-c-brand-1: #ffb36b;
+    --vp-c-brand-2: #f59e4c;
+    --vp-c-brand-3: #d9781f;
+    --vp-c-brand-soft: rgba(245, 158, 76, 0.16);
+}
+
+.home-morph-page .VPHero .container {
+    max-width: 920px;
+}
+
+.home-morph-page .VPHero {
+    padding-top: calc(var(--vp-nav-height) + 32px);
+    padding-bottom: 32px;
+}
+
+.home-morph-page .VPHero .main {
+    width: 100%;
+    max-width: none;
+}
+
+.home-morph-page .VPHero .actions {
+    justify-content: center;
+}
+
 /* sample `### 样例` text blocks */
 .vp-doc pre {
     border-radius: 8px;

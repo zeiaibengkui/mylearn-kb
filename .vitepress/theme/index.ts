@@ -12,8 +12,10 @@
 import { defineComponent, h } from "vue";
 import DefaultTheme from "vitepress/theme";
 import { useData } from "vitepress";
+import ArticleMindmap from "./ArticleMindmap.vue";
 import Breadcrumb from "./Breadcrumb.vue";
 import Giscus from "./Giscus.vue";
+import HomeMorph from "./HomeMorph.vue";
 import Mermaid from "./Mermaid.vue";
 import type { GiscusConfig } from "../giscus.ts";
 import "./style.css";
@@ -31,7 +33,11 @@ export default {
                 h(Layout, null, {
                     // keep the theme's other slots flowing through
                     ...slots,
-                    "doc-before": () => h(Breadcrumb),
+                    "home-hero-info": () => h(HomeMorph),
+                    "doc-before": () => [
+                        h(Breadcrumb),
+                        h(ArticleMindmap),
+                    ],
                     "doc-after": () => [
                         giscus ? h(Giscus, giscus) : null,
                         // renders no markup of its own: it draws the
