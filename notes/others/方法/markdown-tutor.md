@@ -7,7 +7,6 @@ labels:
   - guide
 time: "2024-01-12"
 ---
-
 Markdown is a lightweight markup language for creating formatted text using a plain-text editor. It's widely used for documentation, README files, and blogging.
 
 ## Headings
@@ -53,7 +52,7 @@ Use `#` for headings. The number of `#` symbols indicates the heading level.
 
 1. First item
 2. Second item
-     1. Subitem
+   1. Subitem
 
 ## Links
 
@@ -92,7 +91,9 @@ console.log('Hello, world!');
 ```
 
 > This is a blockquote.
+>
 >> Nested blockquote.
+>>
 
 ## Tables
 
@@ -102,6 +103,7 @@ console.log('Hello, world!');
 | Cell 1   | Cell 2   |
 | Cell 3   | Cell 4   |
 ```
+
 
 | Header 1 | Header 2 |
 | -------- | -------- |
@@ -119,8 +121,10 @@ ___
 ```
 
 ---
-***
-___
+
+---
+
+---
 
 ## Escaping Characters
 

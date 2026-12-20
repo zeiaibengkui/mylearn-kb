@@ -1,9 +1,9 @@
 {
-  "updatedAt": 1791163414652,
+  "updatedAt": 1797738180557,
   "files": {
     "course/高二数学限时练/problem.md": {
-      "mtimeMs": 1789228165240.1497,
-      "hash": "154ac99493bd04b08407ac46e4ec3dd1ca6d25fb525b56878f023b33f031e280"
+      "mtimeMs": 1797738179037.383,
+      "hash": "1f5b3c552c37d4432591a67b2344ee84c83bc6771441f9d0e05d16467639f30e"
     },
     "hdu/hdu6035 Colorful Tree/Explanation.md": {
       "mtimeMs": 1789228165241.5564,
@@ -189,6 +189,46 @@
       "mtimeMs": 1788660702355.524,
       "hash": "700c9473ab026535a3caf03efccc25714bda63fe55f02d4a17beb36e3778cafa"
     },
+    "luogu/B3790 [信息与未来 2023] 文本压缩（暂无 SPJ）/a.out": {
+      "mtimeMs": 1792289704276.4785,
+      "hash": "3271c985ca1c65828f7fc641f6dec25afb05d76e716a760e2d3f3f45bdd5bab7"
+    },
+    "luogu/B3790 [信息与未来 2023] 文本压缩（暂无 SPJ）/ai.cpp": {
+      "mtimeMs": 1792290547801.9236,
+      "hash": "66c8666e06767e38bd2d80bfa579b1070352c3167cc4983e7988875406bc53be"
+    },
+    "luogu/B3790 [信息与未来 2023] 文本压缩（暂无 SPJ）/problem.md": {
+      "mtimeMs": 1792289681554.757,
+      "hash": "683e0e43376c823f0e62f57e2524145d853fe6eb9ef094008643d43bfaaf38aa"
+    },
+    "luogu/B3790 [信息与未来 2023] 文本压缩（暂无 SPJ）/字符": {
+      "mtimeMs": 1792289710331.6013,
+      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "luogu/CF1875D Jellyfish and Mex/problem.md": {
+      "mtimeMs": 1791558296887.194,
+      "hash": "66f9c6da45225aa296cb152eef91f09c2b4b52564478269957306355f76b4e60"
+    },
+    "luogu/CF474E Pillars/a.out": {
+      "mtimeMs": 1793417430011.579,
+      "hash": "6c849d6f1d59f90757b3f77e6d76be258f5724f1ae6725d8fe44e3e00835c00b"
+    },
+    "luogu/CF474E Pillars/in": {
+      "mtimeMs": 1793412339291.7498,
+      "hash": "b5e1e3a25c36d23af245bee5bff17d612e9e80154535729b0c52e29e1af32005"
+    },
+    "luogu/CF474E Pillars/problem.md": {
+      "mtimeMs": 1793411734062.5151,
+      "hash": "b6cc60c162e78375c56aa714f5d590b67d4db5ac429990a1b1c1c8c6aa26cc15"
+    },
+    "luogu/CF474E Pillars/pure_dp.cpp": {
+      "mtimeMs": 1793416182870.0808,
+      "hash": "ee0962153bf0155368399ef8a1bcd2767af93914b9ee6d90249433aac5ace313"
+    },
+    "luogu/CF474E Pillars/segtree_dp.cpp": {
+      "mtimeMs": 1793417422818.5107,
+      "hash": "17b68bb0c0dbd3b2e59da068092e3491512f4036a45931bd135fac2eb0c40475"
+    },
     "luogu/CF600E Lomsat gelral/DSUonTree.cpp": {
       "mtimeMs": 1791078768378.653,
       "hash": "e4a168f84e6f2e632f43e699d7d910e459fa9772ff138510e6bdd6e727b4d0c8"
@@ -212,6 +252,18 @@
     "luogu/FFT/p3803.md": {
       "mtimeMs": 1790830513183.696,
       "hash": "5767abce5175d2d444aa927083817b0f657be09c0ac17ce2c89d9e601ea5ec57"
+    },
+    "luogu/LCR_NOIP_2017_NAME/a.out": {
+      "mtimeMs": 1794135151766.976,
+      "hash": "0b0fd9a0e2d8423f0e28d12d593ff916be9d1637520da65607e0ab1c0bf69c48"
+    },
+    "luogu/LCR_NOIP_2017_NAME/my.cpp": {
+      "mtimeMs": 1794135101726.8862,
+      "hash": "c663738064e89cba181fdb59483e33c4c93c247f7d6b7dc2e8b5bb7b3b202838"
+    },
+    "luogu/LCR_NOIP_2017_NAME/problem.md": {
+      "mtimeMs": 1794134474990.2703,
+      "hash": "d27bdeb2d19a2cd334fab4fa1e63e93e39043c1442f5de8be43b7c1f1553b6bb"
     },
     "luogu/P1002 [NOIP 2002 普及组] 过河卒/Solution sol.md": {
       "mtimeMs": 1789268516938.6675,
@@ -376,6 +428,82 @@
     "luogu/P1014 [NOIP 1999 普及组] Cantor 表/sol.cpp": {
       "mtimeMs": 1788272588726.1958,
       "hash": "d245f52de70664de2edbb5ad85a2181ea8bec9f3c7f384b1330971009af4edf5"
+    },
+    "luogu/P1016 [NOIP 1999 普及组_提高组] 旅行家的预算/a.out": {
+      "mtimeMs": 1794706751002.2573,
+      "hash": "e5d6fdab610ed0cebaed3bf6e31d995b313e04da242c971fd3d556c929766a54"
+    },
+    "luogu/P1016 [NOIP 1999 普及组_提高组] 旅行家的预算/dp.cpp": {
+      "mtimeMs": 1794707048093.9639,
+      "hash": "00f6f147ac95623d5f666adfc66980ed96115ebd80d11e87a5b5bc998e9e11b4"
+    },
+    "luogu/P1016 [NOIP 1999 普及组_提高组] 旅行家的预算/fanhuitanxin.cpp": {
+      "mtimeMs": 1794706876495.754,
+      "hash": "dcbae7b66021e59b2e67138033598e7c726c5828071989f77883f2d572680530"
+    },
+    "luogu/P1016 [NOIP 1999 普及组_提高组] 旅行家的预算/problem.md": {
+      "mtimeMs": 1794704607230.3777,
+      "hash": "a182f6f2049b552e00874f69c62fbe2a38f7cb1463a34287f1587e2a3ce47915"
+    },
+    "luogu/P1016 [NOIP 1999 普及组_提高组] 旅行家的预算/tijie_tanxin.cpp": {
+      "mtimeMs": 1794707372410.5632,
+      "hash": "9e208506bc7a29d5c1fbff2e8e489b13bb8dd2c535d3043396df8a477c84b941"
+    },
+    "luogu/P1016 [NOIP 1999 普及组_提高组] 旅行家的预算/题解.md": {
+      "mtimeMs": 1794707534226.4482,
+      "hash": "a12b8d9d3b990fd4fda3b95736c52ce8a87950e9ee38f69b826a4fe45d1d5730"
+    },
+    "luogu/P14507 缺零分治 mexdnc/erfen.cpp": {
+      "mtimeMs": 1793894705779.1343,
+      "hash": "45ef9eb5b68312a37da69170b94c293d967a9f81515f9d7679acf88d5417158f"
+    },
+    "luogu/P14507 缺零分治 mexdnc/mexdnc1.in": {
+      "mtimeMs": 1762589892000,
+      "hash": "90586a87454ad2f02f63f41af53ce5e826b0367b9deac8ad4d5dc311c5ff6711"
+    },
+    "luogu/P14507 缺零分治 mexdnc/mexdnc1.out": {
+      "mtimeMs": 1762589896000,
+      "hash": "855c3cbcc7862dad02df06bc3dc38786b3eee2613ac5b9d4bb9988425e70e9cf"
+    },
+    "luogu/P14507 缺零分治 mexdnc/mexdnc2.in": {
+      "mtimeMs": 1762589894000,
+      "hash": "a29562a69ac9ed14969999866ce09d2d65c7ac30bbfeb1caf4f9e58e9cd8a9d0"
+    },
+    "luogu/P14507 缺零分治 mexdnc/mexdnc2.out": {
+      "mtimeMs": 1762589896000,
+      "hash": "a098a7760c1beef86bc4c401b0542b97dd238d98e25b5e91e1de497e88c76940"
+    },
+    "luogu/P14507 缺零分治 mexdnc/mexdnc_down.zip": {
+      "mtimeMs": 1793894528868.286,
+      "hash": "ec3527783252b3014e910f94600aadacfdf9b382281cf050d950aceac5a99119"
+    },
+    "luogu/P14507 缺零分治 mexdnc/problem.md": {
+      "mtimeMs": 1793894470499.0254,
+      "hash": "b5996c94adf9f37fc67e5d56638223b5b4b71978de60c09241ac392b5a8dc2bc"
+    },
+    "luogu/P15245 WC2026 二进制/a.out": {
+      "mtimeMs": 1792294650924.9785,
+      "hash": "4406fe9d06692dba2c2e8630e193ef0495852ed5365b0a21d980008b11338cd7"
+    },
+    "luogu/P15245 WC2026 二进制/bfs.cpp": {
+      "mtimeMs": 1792294629625.2832,
+      "hash": "0dfb9c573e2808d785447fb7a126765241d223bced551686cbb79d467bd4760d"
+    },
+    "luogu/P15245 WC2026 二进制/problem.md": {
+      "mtimeMs": 1792290717650.2336,
+      "hash": "c192d79e37a5d1b4dd9fb541e1efc24cf7eb7cecabd683f9ecb754e035898183"
+    },
+    "luogu/P17831 [CSP-S 2026] 能量水晶 _ crystal（民间数据）/a.out": {
+      "mtimeMs": 1793631348878.6184,
+      "hash": "f12439fdd8182cb8113046b769b5b2740f2eaa0702c5e328e80bc0a08d11eaad"
+    },
+    "luogu/P17831 [CSP-S 2026] 能量水晶 _ crystal（民间数据）/my.cpp": {
+      "mtimeMs": 1793631361465.0906,
+      "hash": "69ad4c6937e9627c8877f892fc59f005a295d4b6acf6fe1746e1659ade116883"
+    },
+    "luogu/P17831 [CSP-S 2026] 能量水晶 _ crystal（民间数据）/problem.md": {
+      "mtimeMs": 1793631299359.1672,
+      "hash": "184e891d216def011881f78c7113f3104aeebe33068ab09eb090ec01e8b364c8"
     },
     "luogu/P1792 [国家集训队] 种树/Explanation.md": {
       "mtimeMs": 1789270000152.7803,
@@ -573,6 +701,38 @@
       "mtimeMs": 1789263817956.266,
       "hash": "6c4e5fb464cee07fadde43345b1278abf652f04982bf393d1998867fee5c70d6"
     },
+    "luogu/P2495 【模板】虚树 _ SDOI2011 消耗战/Explanation.md": {
+      "mtimeMs": 1791685233655.145,
+      "hash": "8c8e7438e2248f7ac7e6efc4afdf8f9977fb136831c792b6b292b42b6706f2cc"
+    },
+    "luogu/P2495 【模板】虚树 _ SDOI2011 消耗战/Solution xushu.md": {
+      "mtimeMs": 1791685229460.2979,
+      "hash": "5f674e137c48d77c7797182b8fb8469b464db8799fcb50dbcc362bda628c560e"
+    },
+    "luogu/P2495 【模板】虚树 _ SDOI2011 消耗战/mle_on_6.cpp": {
+      "mtimeMs": 1791696099116.2356,
+      "hash": "3c76f3ae23c23ef36adebe046eb4a7e0446fd941cccd081eb769c0cadc6da4e6"
+    },
+    "luogu/P2495 【模板】虚树 _ SDOI2011 消耗战/my.cpp": {
+      "mtimeMs": 1791696234344.6606,
+      "hash": "790ce41e778ebab39709880be7c5dc148c51b98ea5a96b166cbad6cea2d76a92"
+    },
+    "luogu/P2495 【模板】虚树 _ SDOI2011 消耗战/my_fixed.cpp": {
+      "mtimeMs": 1791695441287.172,
+      "hash": "d909edccec5d50d40d7b67e8b9222f1dedb473b7813034f251f73dab41ab16fb"
+    },
+    "luogu/P2495 【模板】虚树 _ SDOI2011 消耗战/problem.md": {
+      "mtimeMs": 1791683711062.1912,
+      "hash": "0c1350d867c60a949c6c86fec9d92df95aebba4395409ffea4a14a5007bbbb35"
+    },
+    "luogu/P2495 【模板】虚树 _ SDOI2011 消耗战/tijie.cpp": {
+      "mtimeMs": 1791686140868.5286,
+      "hash": "cd4a785eca12b9260b46324ed67ca84f279bf28a73408c8a37676afd759a9d18"
+    },
+    "luogu/P2495 【模板】虚树 _ SDOI2011 消耗战/xushu.cpp": {
+      "mtimeMs": 1791685194729.558,
+      "hash": "15487253c52d0545c3926c56b766d7903457cd47e993b185da6e3ee42ec88fca"
+    },
     "luogu/P2748 USACO16OPEN Landscaping P/Explanation.md": {
       "mtimeMs": 1789228165237.213,
       "hash": "f67aa8ffb910c48ba93454dc794a2c5c7604f82d72acf52ecad45371a8927f98"
@@ -745,8 +905,32 @@
       "mtimeMs": 1789268265577.2136,
       "hash": "8367dcf3f90c4313fd4e777f8fd44af76e9c680bc4dc48a591b66d1d959e1a42"
     },
+    "luogu/P4213 【模板】杜教筛/DuJiaoShai.cpp": {
+      "mtimeMs": 1791376713109.022,
+      "hash": "3a7e6d82271896a568ff3c588be25ecfa3b428206e23857814682274dee8a68b"
+    },
+    "luogu/P4213 【模板】杜教筛/DuJiaoShai_Once.cpp": {
+      "mtimeMs": 1791376653525.3342,
+      "hash": "10c623575840ce181d2787786da518975637212d687c29ed84cf70b5f90b665e"
+    },
+    "luogu/P4213 【模板】杜教筛/a.out": {
+      "mtimeMs": 1791374764727.9001,
+      "hash": "f938d06819aa9c0e91e9130a95448aebd6362a4f570502b5dcd76717c1d5be6c"
+    },
+    "luogu/P4213 【模板】杜教筛/problem.md": {
+      "mtimeMs": 1791371956009.4646,
+      "hash": "b39c372813417a63e70d70fa7ee2d2b4f6a57d2d9576d7a6ecb9886788d4d29c"
+    },
+    "luogu/P4213 【模板】杜教筛/xianxingshai.cpp": {
+      "mtimeMs": 1791373371739.2742,
+      "hash": "c6fc0d2c83d5d7c26fa530a62a0627d4d2ff72417f0dd9e9688cddb28d324e2b"
+    },
+    "luogu/P4606 SDOI2018 战略游戏/ai.cpp": {
+      "mtimeMs": 1791683886480.2893,
+      "hash": "d036ef19cc7471f12e14424b363b7ed8a95ede94965342cd9ef754e4efd2c8b8"
+    },
     "luogu/P4606 SDOI2018 战略游戏/problem.md": {
-      "mtimeMs": 1791163366165.053,
+      "mtimeMs": 1791683023930.2612,
       "hash": "ad8e944d4c6b6fd9d29c5a30e7a8f8d1e1e811ceb5bf0a8c778deb5118d025da"
     },
     "luogu/P5985 [PA 2019] Muzyka pop/Solution p5985-muzyka-pop.md": {
@@ -917,6 +1101,26 @@
       "mtimeMs": 1788655453521.2979,
       "hash": "c19f8f80ec5e713854962a8f4c4a021ebf52adbf873d404b7a0723d9fcbc4d01"
     },
+    "luogu/P7514 [省选联考 2021 A_B 卷] 卡牌游戏/a.out": {
+      "mtimeMs": 1794712632125.6973,
+      "hash": "12d364d6684226c758cd5a6a980c12c78b5dd53c4cee56f1c2f3861dfc0a1b97"
+    },
+    "luogu/P7514 [省选联考 2021 A_B 卷] 卡牌游戏/in1": {
+      "mtimeMs": 1794709816130.9902,
+      "hash": "8fa134d5ad0a73ae8f2d28643579c92710ce3564c4bf9228beb58f555c49879b"
+    },
+    "luogu/P7514 [省选联考 2021 A_B 卷] 卡牌游戏/problem.md": {
+      "mtimeMs": 1794708385338.58,
+      "hash": "581ca8ac855e7ab9795494388cc61b55ddbfe8db342c58d3f0638473c373208e"
+    },
+    "luogu/P7514 [省选联考 2021 A_B 卷] 卡牌游戏/tanxin.cpp": {
+      "mtimeMs": 1794711479645.543,
+      "hash": "373c964d97522a0a7a13b33448a8e4bdd01bc3a6be11058676c2c05720c93723"
+    },
+    "luogu/P7514 [省选联考 2021 A_B 卷] 卡牌游戏/tijiesilu.cpp": {
+      "mtimeMs": 1794712601653.7788,
+      "hash": "15bd48c13d5ff4c6b9bf47f098535a3e0f602b26c9cded91b511fe981b6408bd"
+    },
     "luogu/P9233 [蓝桥杯 2023 省 A] 颜色平衡树/DSU.cpp": {
       "mtimeMs": 1791080400890.545,
       "hash": "896e8b57740cf0c094d12cad1b3ca76681fdd65ab57a14edbcf843f7e102f466"
@@ -928,6 +1132,22 @@
     "luogu/P9233 [蓝桥杯 2023 省 A] 颜色平衡树/problem.md": {
       "mtimeMs": 1791078886704.8508,
       "hash": "333e5fdc0db7cd8a3a332c14e7430e88354499a0f192c9448cb8f6ca6d78c211"
+    },
+    "luogu/interact/main.cpp": {
+      "mtimeMs": 1792285305737.0095,
+      "hash": "a638ea93b10cf648192e9e511d0c389e745acdebd43cd2fc87fa86c2aa67d92a"
+    },
+    "luogu/interact/main.o": {
+      "mtimeMs": 1792285388567.418,
+      "hash": "d79c874bc9b67bca646de4662bc448c01cbd5333a9496307eb199d86a662ddf3"
+    },
+    "luogu/interact/my.cpp": {
+      "mtimeMs": 1792285335394.011,
+      "hash": "f4607f004a127311c7bf5b8bdd175447b3e359489b8827687645230e4c9d3a9b"
+    },
+    "luogu/interact/my.hpp": {
+      "mtimeMs": 1792285368955.5784,
+      "hash": "61b187af953309e4543d3ce15ecefeeac555a81a4d0d00f8b12d5ca1c6fe17bd"
     },
     "notes/ML/.remember/.gitignore": {
       "mtimeMs": 1788672088411.2434,
@@ -1161,6 +1381,26 @@
       "mtimeMs": 1790910842012.1504,
       "hash": "989885350e66ac791f76caaf92f50c7765d9bdf0e36cd6d5a97cbc84f9adec8a"
     },
+    "notes/OI/方法论/2026.md": {
+      "mtimeMs": 1795846553984.4275,
+      "hash": "8fd42b26871ebf8c264de1bba4ddcb557d35ba6a7b94a7ed63d9c58ab05153c3"
+    },
+    "notes/OI/方法论/judge_records.png": {
+      "mtimeMs": 1795844471285.2805,
+      "hash": "eae7cc7dafebc455663fac664b22fe0ad83ca4d4c9c302c50d0f584cef66d47f"
+    },
+    "notes/OI/方法论/luogu_day0.png": {
+      "mtimeMs": 1793416641819.8533,
+      "hash": "74072b10d1cf73a7d529b9126f2aaa86d303848f6171ff021c80005449114079"
+    },
+    "notes/OI/方法论/mynvim.png": {
+      "mtimeMs": 1793416641805.2993,
+      "hash": "9c804277c23ca5408423c641c391ed90c805325e8632f9432bd41b872469a843"
+    },
+    "notes/others/2026.10=mid-term.examinaton.md": {
+      "mtimeMs": 1793975900894.5513,
+      "hash": "c42502fb6f78824dc261657b9862caabedc8df810c7408d8939f69cfbe94e9b1"
+    },
     "notes/others/2026年AI相关考试分析及反思.md": {
       "mtimeMs": 1790910842011.6287,
       "hash": "00c9a6752c540ab9e31349a83b3194e2ad00d8af37b8a4a698fc584ed9ad19fc"
@@ -1169,13 +1409,29 @@
       "mtimeMs": 1790910842011.7034,
       "hash": "568d9be1cb675bd8a51fe1a945512e5f5e80411ffa545c8d5e019019b673e91e"
     },
+    "notes/others/How to Subscribe.md": {
+      "mtimeMs": 1797346916433.9072,
+      "hash": "681353b7004b0100be51b1727d3817c283af5fd0308a244b7e5f93d6ba64916a"
+    },
     "notes/others/bili.md": {
       "mtimeMs": 1790910842011.668,
       "hash": "85df9080321f1afe756ad94cbcd734b8e728366edaa9f610922a992e05e43167"
     },
+    "notes/others/js_Promise.demo.ts": {
+      "mtimeMs": 1794139165540.568,
+      "hash": "c4ce3eeb59ff387aaf3657749bfae8ba085cde245459128d7082b420270f884b"
+    },
+    "notes/others/js_Promise.md": {
+      "mtimeMs": 1794137319929.1135,
+      "hash": "8ebeaa7fbddf8392080b545832f31d3c197169600d4f8e5b84fa49fed66469d0"
+    },
     "notes/others/llx-review.md": {
       "mtimeMs": 1791127157357.3005,
       "hash": "ce4dd4179ba8840f38f0c9d322d634bd4ea64e471d36a83ebb48b637c77cc5d4"
+    },
+    "notes/others/really-immoral-deepseek.md": {
+      "mtimeMs": 1791385295868.4514,
+      "hash": "0c92a9898446c9879fd5772b822465e02dbc4a3c3988a53253986fe8d6adb1d2"
     },
     "notes/others/reverse-or-natural-scroll.md": {
       "mtimeMs": 1791128349327.4746,
@@ -1198,8 +1454,8 @@
       "hash": "9fcfcd1aa08226797691065f9657b22181686ea95562a6a0e55beba757818084"
     },
     "notes/others/方法/markdown-tutor.md": {
-      "mtimeMs": 1790910842011.8845,
-      "hash": "dbf840f8b5b926acd555ffbb3de75ca5c22faa7221cef60bb946cf0f0a413a29"
+      "mtimeMs": 1796471549861.805,
+      "hash": "d3c3a433705bd0e0c7cf94e043e664c62dc95272c19773f9cf4a3fa42fc6f3a0"
     },
     "notes/others/方法/yjr_meeting_notes.md": {
       "mtimeMs": 1790910842012.0347,
