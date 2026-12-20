@@ -7,7 +7,7 @@ hero:
   tagline: A personal knowledge base — problems, notes, and essays
   actions:
     - theme: brand
-      text: Timeline
+      text: Recent Articles
       link: /timeline
     - theme: alt
       text: Graph

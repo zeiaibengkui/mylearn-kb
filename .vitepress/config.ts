@@ -18,6 +18,7 @@ import path from "node:path";
 import { buildSidebar } from "./sidebar.ts";
 import { giscusConfig, type GiscusConfig } from "./giscus.ts";
 import { configureMarkdown } from "./markdown.ts";
+import { buildRss, writeRss } from "./rss.ts";
 
 // SEO extras are opt-in: MYLEARN_SITE_URL (canonical origin, e.g.
 // https://chunl.ai) enables canonical/og tags + sitemap + robots; the lang
@@ -32,6 +33,19 @@ function base(): string {
     const raw = process.env.MYLEARN_BASE ?? "/";
     // normalize so the same build output works for a user-site repo
     return raw !== "/" && /\.github\.io\/?$/.test(raw) ? "/" : raw;
+}
+
+function publicRoot(origin: string): string {
+    return `${origin.replace(/\/+$/, "")}${base()}`;
+}
+
+function rssOptions(origin: string) {
+    return {
+        siteName,
+        description: siteDescription,
+        language: process.env.MYLEARN_LANG ?? "zh-CN",
+        publicRoot: publicRoot(origin),
+    };
 }
 
 /** source file → served path (mirrors the config's rewrites); segments
@@ -73,6 +87,22 @@ function mirrorSources(root: string, dir: string, outDir: string): void {
 }
 
 const sitemapUrls: string[] = [];
+const siteHead: HeadConfig[] = [];
+if (fs.existsSync("public/favicon.ico")) {
+    siteHead.push([
+        "link",
+        { rel: "icon", href: `${base().replace(/\/+$/, "")}/favicon.ico` },
+    ]);
+}
+siteHead.push([
+    "link",
+    {
+        rel: "alternate",
+        type: "application/rss+xml",
+        title: `${siteName} RSS`,
+        href: `${base()}feed.xml`,
+    },
+]);
 
 // hoisted + annotated so the extra `giscus` key types cleanly alongside the
 // default theme's config (background: VitePress's ThemeConfig is not augmentable)
@@ -81,6 +111,8 @@ const themeConfig: DefaultTheme.Config & { giscus?: GiscusConfig } = {
         { text: "Home", link: "/" },
         { text: "Timeline", link: "/timeline" },
         { text: "Graph", link: "/graph" },
+        { text: "RSS", link: "/feed.xml", target: "_blank" },
+        { text: "Subscribe", link: "/notes/others/How%20to%20Subscribe" },
     ],
     sidebar: buildSidebar(process.cwd()),
     outline: { level: [2, 3] },
@@ -111,13 +143,9 @@ export default defineConfig({
     lang: process.env.MYLEARN_LANG ?? "en-US",
     title: siteName,
     description: siteDescription,
-    // the tab icon, when the KB ships one (public/favicon.ico — the old
-    // blog's mark here; a cloned scaffold has none, hence the guard).
-    // Browsers ask the base root for /favicon.ico on their own; the explicit
-    // link makes it work under a sub-path base too.
-    head: fs.existsSync("public/favicon.ico")
-        ? [["link", { rel: "icon", href: `${base().replace(/\/+$/, "")}/favicon.ico` }]]
-        : [],
+    // The feed link makes RSS autodiscovery work on every page. The optional
+    // favicon keeps working under a sub-path base too.
+    head: siteHead,
     markdown: {
         math: true, // $…$ / $$…$$ via markdown-it-mathjax3
         config: configureMarkdown, // space-padded math + ```mermaid blocks
@@ -153,6 +181,7 @@ export default defineConfig({
         const root = process.cwd();
         const problems = path.join(root, "problems");
         if (fs.existsSync(problems)) mirrorSources(root, problems, siteConfig.outDir);
+        writeRss(root, siteConfig.outDir, rssOptions(siteUrl || "http://localhost:5173"));
         if (siteUrl && sitemapUrls.length) {
             const urls = [...new Set(sitemapUrls)].filter((u) => !u.endsWith("/404/")).sort();
             const locs = urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n");
@@ -166,5 +195,41 @@ export default defineConfig({
                 `User-agent: *\nAllow: /\nSitemap: ${siteUrl}${base()}sitemap.xml\n`
             );
         }
+    },
+    vite: {
+        plugins: [
+            {
+                name: "mylearn-rss-dev",
+                configureServer(server) {
+                    const feedPath = `${base()}feed.xml`.replace(/\/+/g, "/");
+                    server.middlewares.use((req, res, next) => {
+                        if (!req.url || req.url.split("?")[0] !== feedPath) {
+                            next();
+                            return;
+                        }
+                        try {
+                            const forwarded = req.headers["x-forwarded-proto"];
+                            const protocol = Array.isArray(forwarded)
+                                ? forwarded[0]
+                                : forwarded || "http";
+                            const origin =
+                                siteUrl ||
+                                `${protocol}://${req.headers.host ?? "localhost:5173"}`;
+                            res.statusCode = 200;
+                            res.setHeader("Content-Type", "application/rss+xml; charset=utf-8");
+                            res.setHeader("Cache-Control", "no-cache");
+                            res.end(buildRss(process.cwd(), rssOptions(origin)));
+                        } catch (error) {
+                            res.statusCode = 500;
+                            res.end(
+                                `RSS generation failed: ${
+                                    error instanceof Error ? error.message : String(error)
+                                }`
+                            );
+                        }
+                    });
+                },
+            },
+        ],
     },
 });
