@@ -16,11 +16,8 @@ const IMAGE_PATHS = [
     "/home/morph-1.webp",
     "/home/morph-2.webp",
     "/home/morph-3.webp",
-    "/home/morph-4.webp",
-    "/home/morph-5.webp",
-    "/home/morph-6.webp",
 ];
-const IMAGE_LABELS = ["012.jpg", "029.jpg", "052-53.jpg", "083.jpg", "058.jpg", "014.jpg"];
+const IMAGE_LABELS = ["Image #1", "Image #2 · blue", "Image #2 · brown"];
 const SCAN_DIRECTIONS = ["top → bottom", "left → right", "right → left", "bottom → top"];
 interface Decomposition {
     U: Float64Array[];
@@ -664,7 +661,7 @@ onBeforeUnmount(() => {
                 role="button"
                 tabindex="0"
                 :aria-pressed="showDebug"
-                aria-label="六幅插画之间的四方向图像渐变动画；点击显示调试信息"
+                aria-label="三幅插画之间的四方向图像渐变动画；点击显示调试信息"
                 @click="toggleDebug"
                 @keydown="handleCanvasKeydown"
             />
