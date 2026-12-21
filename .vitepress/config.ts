@@ -26,7 +26,7 @@ import { buildRss, writeRss } from "./rss.ts";
 // Comments are opt-in too: MYLEARN_GISCUS (see giscus.ts) mounts giscus
 // under every page.
 const siteUrl = (process.env.MYLEARN_SITE_URL ?? "").replace(/\/+$/, "");
-const siteName = "myLearn";
+const siteName = "chunl.ai";
 const siteDescription = "Personal competitive-programming knowledge base";
 
 function base(): string {

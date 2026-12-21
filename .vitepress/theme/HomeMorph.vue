@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, reactive, ref } from "vue";
 import { withBase } from "vitepress";
 
-const GRID = 50;
+const GRID = 80;
 const K = 64;
 const STEPS = 8;
 const BASE_LAYER_MS = 80;
@@ -13,11 +13,11 @@ const N = GRID * GRID;
 const R = CELL * 0.42;
 
 const IMAGE_PATHS = [
-    "/home/morph-1.webp",
     "/home/morph-2.webp",
+    "/home/morph-1.webp",
     "/home/morph-3.webp",
 ];
-const IMAGE_LABELS = ["Image #1", "Image #2 · blue", "Image #2 · brown"];
+const IMAGE_LABELS = ["Image #2 · blue", "Image #1", "Image #2 · brown"];
 const SCAN_DIRECTIONS = ["top → bottom", "left → right", "right → left", "bottom → top"];
 interface Decomposition {
     U: Float64Array[];
@@ -289,8 +289,7 @@ function drawMosaic(): void {
     const context = element.getContext("2d");
     if (!context) return;
 
-    context.fillStyle = "#0a0a0f";
-    context.fillRect(0, 0, W, W);
+    context.clearRect(0, 0, W, W);
     for (let index = 0; index < N; index++) {
         const column = index % GRID;
         const row = Math.floor(index / GRID);
@@ -772,19 +771,9 @@ onBeforeUnmount(() => {
     width: min(720px, calc(100vw - 40px), calc(100vh - 280px));
     height: auto;
     aspect-ratio: 1;
-    border-radius: 14px;
-    background: #0a0a0f;
-    box-shadow: 0 18px 50px rgb(18 10 0 / 16%);
+    background: transparent;
     cursor: pointer;
-    transition:
-        width 0.44s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.28s ease,
-        transform 0.28s ease;
-}
-
-.home-morph__canvas:hover {
-    box-shadow: 0 22px 58px rgb(18 10 0 / 22%);
-    transform: translateY(-1px);
+    transition: width 0.44s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .home-morph__canvas:focus-visible {
