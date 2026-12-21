@@ -34,6 +34,23 @@
     justify-content: center;
 }
 
+.home-morph-note-link {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    margin: 12px auto 0;
+    color: var(--vp-c-text-2);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+}
+
+.home-morph-note-link:hover {
+    color: var(--vp-c-text-1);
+    text-decoration: underline;
+}
+
 /* sample `### 样例` text blocks */
 .vp-doc pre {
     border-radius: 8px;

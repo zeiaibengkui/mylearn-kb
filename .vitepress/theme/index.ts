@@ -11,7 +11,7 @@
 
 import { defineComponent, h } from "vue";
 import DefaultTheme from "vitepress/theme";
-import { useData } from "vitepress";
+import { useData, withBase } from "vitepress";
 import ArticleMindmap from "./ArticleMindmap.vue";
 import Breadcrumb from "./Breadcrumb.vue";
 import Giscus from "./Giscus.vue";
@@ -21,9 +21,28 @@ import type { GiscusConfig } from "../giscus.ts";
 import "./style.css";
 
 const { Layout } = DefaultTheme;
+const HOME_SVD_NOTE = "/notes/ML/数学基础/首页SVD动画解析";
+
+function registerServiceWorker(): void {
+    if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
+
+    const register = () => {
+        void navigator.serviceWorker
+            .register(withBase("/sw.js"), { scope: withBase("/") })
+            .catch(() => {
+                // Caching is an enhancement; registration failures are harmless.
+            });
+    };
+
+    if (document.readyState === "complete") register();
+    else window.addEventListener("load", register, { once: true });
+}
 
 export default {
     extends: DefaultTheme,
+    enhanceApp() {
+        registerServiceWorker();
+    },
     Layout: defineComponent({
         name: "MyLearnLayout",
         setup(_, { slots }) {
@@ -34,6 +53,15 @@ export default {
                     // keep the theme's other slots flowing through
                     ...slots,
                     "home-hero-info": () => h(HomeMorph),
+                    "home-hero-info-after": () =>
+                        h(
+                            "a",
+                            {
+                                class: "home-morph-note-link",
+                                href: withBase(HOME_SVD_NOTE),
+                            },
+                            "Mathematics behind the animation ->"
+                        ),
                     "doc-before": () => [
                         h(Breadcrumb),
                         h(ArticleMindmap),

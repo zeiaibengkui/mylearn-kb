@@ -152,6 +152,9 @@ export default defineConfig({
         config: configureMarkdown, // space-padded math + ```mermaid blocks
     },
     cleanUrls: true,
+    // VitePress otherwise prefetches every visible nav/sidebar link, including
+    // the large Markmap page chunk on the homepage. Keep route chunks lazy.
+    router: { prefetchLinks: false },
     // .mylearn/ (project config + snapshot) is not content; the scaffolded
     // workflow/package.json dirs are not content either
     srcExclude: [".mylearn/**", "node_modules/**", ".github/**"],
@@ -183,6 +186,15 @@ export default defineConfig({
         const problems = path.join(root, "problems");
         if (fs.existsSync(problems)) mirrorSources(root, problems, siteConfig.outDir);
         writeRss(root, siteConfig.outDir, rssOptions(siteUrl || "http://localhost:5173"));
+        const swTemplate = path.join(root, "public", "sw.js");
+        if (fs.existsSync(swTemplate)) {
+            const buildId =
+                process.env.GITHUB_SHA?.slice(0, 12) || Date.now().toString(36);
+            const swSource = fs
+                .readFileSync(swTemplate, "utf8")
+                .replaceAll("__BUILD_ID__", buildId);
+            fs.writeFileSync(path.join(siteConfig.outDir, "sw.js"), swSource);
+        }
         if (siteUrl && sitemapUrls.length) {
             const urls = [...new Set(sitemapUrls)].filter((u) => !u.endsWith("/404/")).sort();
             const locs = urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n");

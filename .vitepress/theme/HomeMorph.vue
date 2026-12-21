@@ -11,6 +11,7 @@ const CELL = 8;
 const W = GRID * CELL;
 const N = GRID * GRID;
 const R = CELL * 0.42;
+const YIELD_BUDGET_MS = 8;
 
 const IMAGE_PATHS = [
     "/home/morph-2.webp",
@@ -86,16 +87,32 @@ function randn(): number {
     return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
 }
 
-function jacobi(values: Float64Array, size: number): {
+interface YieldingScheduler {
+    yield?: () => Promise<void>;
+}
+
+async function yieldToMain(): Promise<void> {
+    const scheduler = (
+        globalThis as typeof globalThis & { scheduler?: YieldingScheduler }
+    ).scheduler;
+    if (scheduler?.yield) {
+        await scheduler.yield();
+        return;
+    }
+    await new Promise<void>((resolve) => setTimeout(resolve, 0));
+}
+
+async function jacobi(values: Float64Array, size: number): Promise<{
     values: Float64Array;
     vectors: Float64Array;
-} {
+}> {
     const vectors = new Float64Array(size * size);
     for (let i = 0; i < size; i++) vectors[i * size + i] = 1;
 
     let norm = 0;
     for (const value of values) norm += value * value;
     const tolerance = 1e-12 * Math.max(norm, 1e-12);
+    let yieldAt = performance.now() + YIELD_BUDGET_MS;
 
     for (let sweep = 0; sweep < 12; sweep++) {
         let offDiagonal = 0;
@@ -108,6 +125,10 @@ function jacobi(values: Float64Array, size: number): {
         if (offDiagonal < tolerance) break;
 
         for (let p = 0; p < size - 1; p++) {
+            if (performance.now() >= yieldAt) {
+                await yieldToMain();
+                yieldAt = performance.now() + YIELD_BUDGET_MS;
+            }
             for (let q = p + 1; q < size; q++) {
                 const apq = values[p * size + q];
                 if (Math.abs(apq) < 1e-15) continue;
@@ -150,15 +171,16 @@ function jacobi(values: Float64Array, size: number): {
     return { values: eigenValues, vectors };
 }
 
-function randomizedSvd(
+async function randomizedSvd(
     matrix: Float64Array,
     rows: number,
     cols: number,
     rank: number
-): { U: Float64Array[]; V: Float64Array[]; S: number[] } {
+): Promise<{ U: Float64Array[]; V: Float64Array[]; S: number[] }> {
     const width = Math.min(rank + 10, Math.min(rows, cols));
     const omega = new Float64Array(cols * width);
     for (let i = 0; i < omega.length; i++) omega[i] = randn();
+    let yieldAt = performance.now() + YIELD_BUDGET_MS;
 
     let y = new Float64Array(rows * width);
     for (let row = 0; row < rows; row++) {
@@ -168,6 +190,10 @@ function randomizedSvd(
                 sum += matrix[row * cols + col] * omega[col * width + l];
             }
             y[row * width + l] = sum;
+        }
+        if (performance.now() >= yieldAt) {
+            await yieldToMain();
+            yieldAt = performance.now() + YIELD_BUDGET_MS;
         }
     }
 
@@ -180,6 +206,10 @@ function randomizedSvd(
             }
             z[col * width + l] = sum;
         }
+        if (performance.now() >= yieldAt) {
+            await yieldToMain();
+            yieldAt = performance.now() + YIELD_BUDGET_MS;
+        }
     }
 
     const refined = new Float64Array(rows * width);
@@ -190,6 +220,10 @@ function randomizedSvd(
                 sum += matrix[row * cols + col] * z[col * width + l];
             }
             refined[row * width + l] = sum;
+        }
+        if (performance.now() >= yieldAt) {
+            await yieldToMain();
+            yieldAt = performance.now() + YIELD_BUDGET_MS;
         }
     }
     y = refined;
@@ -212,6 +246,10 @@ function randomizedSvd(
         if (length > 1e-12) {
             for (let row = 0; row < rows; row++) q[row * width + l] /= length;
         }
+        if (performance.now() >= yieldAt) {
+            await yieldToMain();
+            yieldAt = performance.now() + YIELD_BUDGET_MS;
+        }
     }
 
     const small = new Float64Array(width * cols);
@@ -222,6 +260,10 @@ function randomizedSvd(
                 sum += q[row * width + l] * matrix[row * cols + col];
             }
             small[l * cols + col] = sum;
+        }
+        if (performance.now() >= yieldAt) {
+            await yieldToMain();
+            yieldAt = performance.now() + YIELD_BUDGET_MS;
         }
     }
 
@@ -235,9 +277,13 @@ function randomizedSvd(
             gram[i * width + j] = sum;
             gram[j * width + i] = sum;
         }
+        if (performance.now() >= yieldAt) {
+            await yieldToMain();
+            yieldAt = performance.now() + YIELD_BUDGET_MS;
+        }
     }
 
-    const eigen = jacobi(gram, width);
+    const eigen = await jacobi(gram, width);
     const order = Array.from({ length: width }, (_, index) => index).sort(
         (a, b) => eigen.values[b] - eigen.values[a]
     );
@@ -271,6 +317,10 @@ function randomizedSvd(
             v[col] = sum / sigma;
         }
         V.push(v);
+        if (performance.now() >= yieldAt) {
+            await yieldToMain();
+            yieldAt = performance.now() + YIELD_BUDGET_MS;
+        }
     }
 
     return { U: U.reverse(), V: V.reverse(), S: S.reverse() };
@@ -550,21 +600,25 @@ async function prepare(): Promise<void> {
         accumulators[channel].set(images[0][channel]);
     }
     drawMosaic();
+    await yieldToMain();
+    if (disposed) return;
 
     for (let index = 0; index < images.length; index++) {
         const next = (index + 1) % images.length;
-        const channels = [0, 1, 2].map((channel) => {
+        const channels: Decomposition[] = [];
+        for (let channel = 0; channel < 3; channel++) {
             const difference = new Float64Array(N);
             for (let pixel = 0; pixel < N; pixel++) {
                 difference[pixel] = images[next][channel][pixel] - images[index][channel][pixel];
             }
-            return randomizedSvd(difference, GRID, GRID, K);
-        });
+            channels.push(await randomizedSvd(difference, GRID, GRID, K));
+            if (disposed) return;
+            await yieldToMain();
+        }
         diffs.push({
             channels,
             layers: Math.min(...channels.map((channel) => channel.S.length)),
         });
-        await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
         if (disposed) return;
     }
 
