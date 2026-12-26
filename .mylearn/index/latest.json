@@ -1,26 +1,6 @@
 {
-  "updatedAt": 1797744116786,
+  "updatedAt": 1798039906568,
   "files": {
-    "course/高二数学限时练/problem.md": {
-      "mtimeMs": 1797738179037.383,
-      "hash": "1f5b3c552c37d4432591a67b2344ee84c83bc6771441f9d0e05d16467639f30e"
-    },
-    "hdu/hdu6035 Colorful Tree/Explanation.md": {
-      "mtimeMs": 1789228165241.5564,
-      "hash": "92ab1089ed8425d2ee0e3f488404c898ef05c0945e38f88560619f0ffb6be11a"
-    },
-    "hdu/hdu6035 Colorful Tree/Solution sol.md": {
-      "mtimeMs": 1789228165243.2795,
-      "hash": "9b11d540324f500f61177e2ccffbae27f8e84da419eea1f0363cb24e4b8080f6"
-    },
-    "hdu/hdu6035 Colorful Tree/problem.md": {
-      "mtimeMs": 1789228165244.3457,
-      "hash": "f2c212576443c86c743f08c86fc763e6120a236caf3985075f1edee2ea97f4b6"
-    },
-    "hdu/hdu6035 Colorful Tree/sol.cpp": {
-      "mtimeMs": 1788664982724.954,
-      "hash": "f34510d8a7d808dde2ee4b53a57d33dd0ce76325843881947e7ffd085f3d9158"
-    },
     "luogu/AT_dp_u Grouping/Explanation.md": {
       "mtimeMs": 1789228165225.9822,
       "hash": "03c029a6f041829948857a6c54de8af0e0ba7e892fb8654cd6f635ac95abd3f3"
@@ -1133,6 +1113,26 @@
       "mtimeMs": 1791078886704.8508,
       "hash": "333e5fdc0db7cd8a3a332c14e7430e88354499a0f192c9448cb8f6ca6d78c211"
     },
+    "luogu/dp.cpp": {
+      "mtimeMs": 1791559159014.5757,
+      "hash": "b45c370dd616e09194c84b708ee995e785a000b8dbf1ccedb983898236dd545b"
+    },
+    "luogu/hdu6035 Colorful Tree/Explanation.md": {
+      "mtimeMs": 1789228165241.5564,
+      "hash": "92ab1089ed8425d2ee0e3f488404c898ef05c0945e38f88560619f0ffb6be11a"
+    },
+    "luogu/hdu6035 Colorful Tree/Solution sol.md": {
+      "mtimeMs": 1789228165243.2795,
+      "hash": "9b11d540324f500f61177e2ccffbae27f8e84da419eea1f0363cb24e4b8080f6"
+    },
+    "luogu/hdu6035 Colorful Tree/problem.md": {
+      "mtimeMs": 1789228165244.3457,
+      "hash": "f2c212576443c86c743f08c86fc763e6120a236caf3985075f1edee2ea97f4b6"
+    },
+    "luogu/hdu6035 Colorful Tree/sol.cpp": {
+      "mtimeMs": 1788664982724.954,
+      "hash": "f34510d8a7d808dde2ee4b53a57d33dd0ce76325843881947e7ffd085f3d9158"
+    },
     "luogu/interact/main.cpp": {
       "mtimeMs": 1792285305737.0095,
       "hash": "a638ea93b10cf648192e9e511d0c389e745acdebd43cd2fc87fa86c2aa67d92a"
@@ -1149,125 +1149,29 @@
       "mtimeMs": 1792285368955.5784,
       "hash": "61b187af953309e4543d3ce15ecefeeac555a81a4d0d00f8b12d5ca1c6fe17bd"
     },
-    "notes/ML/.remember/.gitignore": {
-      "mtimeMs": 1788672088411.2434,
-      "hash": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+    "notes/Life/why-am-not-i-born-to-be-rich.md": {
+      "mtimeMs": 1790910842012.0012,
+      "hash": "16559deb0b3b2d3b3c477d35861a13258bd0eb6618fa72b822a34ffa61713ff6"
     },
-    "notes/ML/.remember/logs/autonomous/save-165643.log": {
-      "mtimeMs": 1788685003447.9456,
-      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "notes/ML/.remember/logs/autonomous/save-170107.log": {
-      "mtimeMs": 1788685267563.6858,
-      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "notes/ML/.remember/logs/autonomous/save-170526.log": {
-      "mtimeMs": 1788685526778.434,
-      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "notes/ML/.remember/logs/autonomous/save-170850.log": {
-      "mtimeMs": 1788685730521.6797,
-      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "notes/ML/.remember/logs/autonomous/save-171050.log": {
-      "mtimeMs": 1788685850538.2747,
-      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "notes/ML/.remember/logs/autonomous/save-171253.log": {
-      "mtimeMs": 1788685973805.7688,
-      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "notes/ML/.remember/logs/autonomous/save-171612.log": {
-      "mtimeMs": 1788686172882.0925,
-      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "notes/ML/.remember/logs/autonomous/save-171842.log": {
-      "mtimeMs": 1788686322249.5195,
-      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "notes/ML/.remember/logs/autonomous/save-172043.log": {
-      "mtimeMs": 1788686443592.7886,
-      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "notes/ML/.remember/logs/autonomous/save-172244.log": {
-      "mtimeMs": 1788686564303.121,
-      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "notes/ML/.remember/logs/autonomous/save-172525.log": {
-      "mtimeMs": 1788686725893.2646,
-      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "notes/ML/.remember/logs/autonomous/save-172727.log": {
-      "mtimeMs": 1788686847292.6467,
-      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "notes/ML/.remember/logs/hook-errors.log": {
-      "mtimeMs": 1788672088411.2434,
-      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "notes/ML/.remember/logs/memory-2026-09-06.log": {
-      "mtimeMs": 1788686925312.3328,
-      "hash": "94cb2ae689224181dfdabeb651cecfab51e9a2ebfa98e425d7496e5f0f349503"
-    },
-    "notes/ML/.remember/now.md": {
-      "mtimeMs": 1789228165247.5532,
-      "hash": "ad640719bb7c7eaa266037bdc67ba7a3bcf312769456e70f98a54fa585522faa"
-    },
-    "notes/ML/.remember/tmp/capture-alive": {
-      "mtimeMs": 1788686925332.332,
-      "hash": "c026952cd973f58abf208b8434e8355aa9eaaa9dc915b9a78e07970f970c26f0"
-    },
-    "notes/ML/.remember/tmp/capture-alive.d/4b2ab06b-0036-4c29-aef4-09909b8a9381": {
-      "mtimeMs": 1788686925332.332,
-      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "notes/ML/.remember/tmp/case-divergence": {
-      "mtimeMs": 1788672088472.242,
-      "hash": "e4a1e2b1318cc21cfcfaedcfcee34561f0fba59d4bf6837957e4104b9a5f4a5e"
-    },
-    "notes/ML/.remember/tmp/last-ndc.ts": {
-      "mtimeMs": 1788684856810.89,
-      "hash": "217a2f478f0b89574c66abc1089e2f6cb8d850636bd5bf99aa454bdd5d1f7d0c"
-    },
-    "notes/ML/.remember/tmp/last-save-ts": {
-      "mtimeMs": 1788686847422.086,
-      "hash": "60dfa93b471880330f4a5ef51f65d42f02d91e5de1bf1e8cf36ca4687225de1b"
-    },
-    "notes/ML/.remember/tmp/last-save.json": {
-      "mtimeMs": 1788686451394.097,
-      "hash": "d6806b58e8dcccb89bb5c0e051ac12e8badf2d96de04aa86e523bb687dbd478b"
-    },
-    "notes/ML/.remember/tmp/now-day": {
-      "mtimeMs": 1788685535022.202,
-      "hash": "d818b59911c29d0577be4565a8d003cfe1efef76442ccb3121f6daa90e2eebe5"
-    },
-    "notes/ML/.remember/tmp/post-tool-ran": {
-      "mtimeMs": 1788686925312.3328,
-      "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    "notes/ML/.remember/tmp/save-session.pid": {
-      "mtimeMs": 1788686847291.6467,
-      "hash": "275dd1055baa5dad6161873d848a6a55d923973ca35fc35e8d3872b00dee6f3f"
-    },
-    "notes/ML/.remember/tmp/session-slug": {
-      "mtimeMs": 1788686170345.165,
-      "hash": "8d0a6dff6d1dba56549bf9868737ee55179254fa984d68445cd31829e7bf33d9"
-    },
-    "notes/ML/.remember/today-2026-09-06.md": {
-      "mtimeMs": 1789228165246.1626,
-      "hash": "7a135997020c7f109c11ff0c086d4fd4acf4574c40d0a48e7619fdf185ffacf3"
+    "notes/Life/检讨.md": {
+      "mtimeMs": 1790910842012.2034,
+      "hash": "c2d72380279d9a81ba29f9034625cd7385ce2570ff84187ed236c05b16e00a46"
     },
     "notes/ML/1.0 History & Philosophy.md": {
       "mtimeMs": 1790909599741.2903,
       "hash": "6e542118c3fb61181ce97fea3f67f8a9c74daf6e17260e15f33241818b527420"
     },
     "notes/ML/10.强化学习.md": {
-      "mtimeMs": 1789228165269.9346,
-      "hash": "74a88338d0a0baf647da487e6fd3e9c8100101ca536d918127659b3ffc8737f8"
+      "mtimeMs": 1797776685828.9329,
+      "hash": "27983390e085ed9729051cfe63a6bca0d172074f67c3635d555311593bec7dd2"
     },
     "notes/ML/2.Metrics.md": {
       "mtimeMs": 1789228165271.6707,
       "hash": "930ac87a6dfe520d7e4c0642f8ee67ce9dd73b6cae413440f277816eaa8a8d49"
+    },
+    "notes/ML/2026年AI相关考试分析及反思.md": {
+      "mtimeMs": 1790910842011.6287,
+      "hash": "00c9a6752c540ab9e31349a83b3194e2ad00d8af37b8a4a698fc584ed9ad19fc"
     },
     "notes/ML/3.决策树.md": {
       "mtimeMs": 1789228165272.946,
@@ -1297,13 +1201,9 @@
       "mtimeMs": 1789228165283.028,
       "hash": "012662459fb80cc78ab249f10735cc94adacafb14dcaf48ea9ac912f53ca7f84"
     },
-    "notes/ML/I love decision trees.md": {
-      "mtimeMs": 1790910842011.856,
-      "hash": "7c9cf4c949b86d4c9dc7f7a75b0e3049aac70d3f2c754b278f3c618d8ee0139c"
-    },
     "notes/ML/index.md": {
-      "mtimeMs": 1789229249446.581,
-      "hash": "8b6ae756f0d816d884bb85006279876f12b2c6563adecf83939c8751b9b53f14"
+      "mtimeMs": 1797778659001.8374,
+      "hash": "0e5da4e1dff3f8051ef71372381989b1edb06c2da8bd9b56ae45ca6e96fcfe34"
     },
     "notes/ML/数学基础/0.推荐书目.md": {
       "mtimeMs": 1789228165265.364,
@@ -1324,6 +1224,10 @@
     "notes/ML/数学基础/Error=Bias+Var+noise.md": {
       "mtimeMs": 1789228165267.0908,
       "hash": "89ef4a07190ac0d47c8f6cca426f6f96f572cf12dfb29a5a9b520b1eecf15825"
+    },
+    "notes/ML/数学基础/首页SVD动画解析.md": {
+      "mtimeMs": 1797857742860.916,
+      "hash": "466f3250a73d8f8a1ff07af3eecabab90c557421d70ada9ef50fe715b1983a41"
     },
     "notes/ML/过时的模型/GMM.md": {
       "mtimeMs": 1789228165252.6028,
@@ -1401,13 +1305,17 @@
       "mtimeMs": 1793416641805.2993,
       "hash": "9c804277c23ca5408423c641c391ed90c805325e8632f9432bd41b872469a843"
     },
-    "notes/others/2026.10=mid-term.examinaton.md": {
-      "mtimeMs": 1793975900894.5513,
-      "hash": "c42502fb6f78824dc261657b9862caabedc8df810c7408d8939f69cfbe94e9b1"
+    "notes/Philosophy and Social/I love decision trees.md": {
+      "mtimeMs": 1790910842011.856,
+      "hash": "7c9cf4c949b86d4c9dc7f7a75b0e3049aac70d3f2c754b278f3c618d8ee0139c"
     },
-    "notes/others/2026年AI相关考试分析及反思.md": {
-      "mtimeMs": 1790910842011.6287,
-      "hash": "00c9a6752c540ab9e31349a83b3194e2ad00d8af37b8a4a698fc584ed9ad19fc"
+    "notes/Philosophy and Social/selfref.md": {
+      "mtimeMs": 1790910842011.9355,
+      "hash": "62ad68d39f1dc01c651affeeae4bb47e53b9c0f890855f47d00d3486a41c6389"
+    },
+    "notes/Philosophy and Social/中国城镇住房-教育复合体中的代际财富转移：一个准国债分析框架.md": {
+      "mtimeMs": 1790910842012.07,
+      "hash": "e18256d40190cc3530995d8aaf641e89d0b49abf0bbc8a3b82e80f181f15c05b"
     },
     "notes/others/CHANGELOG.md": {
       "mtimeMs": 1790910842011.7034,
@@ -1418,16 +1326,12 @@
       "hash": "681353b7004b0100be51b1727d3817c283af5fd0308a244b7e5f93d6ba64916a"
     },
     "notes/others/bili.md": {
-      "mtimeMs": 1790910842011.668,
-      "hash": "85df9080321f1afe756ad94cbcd734b8e728366edaa9f610922a992e05e43167"
-    },
-    "notes/others/js_Promise.demo.ts": {
-      "mtimeMs": 1794139165540.568,
-      "hash": "c4ce3eeb59ff387aaf3657749bfae8ba085cde245459128d7082b420270f884b"
+      "mtimeMs": 1797778185870.4941,
+      "hash": "9b4befd306d533a3561408357d132f7d8e174cef5ab75957894972692362988a"
     },
     "notes/others/js_Promise.md": {
-      "mtimeMs": 1794137319929.1135,
-      "hash": "8ebeaa7fbddf8392080b545832f31d3c197169600d4f8e5b84fa49fed66469d0"
+      "mtimeMs": 1797778093420.8416,
+      "hash": "de5929ec6fed8725d78ac89b65096aada8f671c01a658aeb7a06b0919d025976"
     },
     "notes/others/llx-review.md": {
       "mtimeMs": 1791127157357.3005,
@@ -1441,18 +1345,6 @@
       "mtimeMs": 1791128349327.4746,
       "hash": "80d289161feafd16af786612d26a7ff2fd5c89d6bd36f6dd5ad27071a3629fb0"
     },
-    "notes/others/selfref.md": {
-      "mtimeMs": 1790910842011.9355,
-      "hash": "62ad68d39f1dc01c651affeeae4bb47e53b9c0f890855f47d00d3486a41c6389"
-    },
-    "notes/others/why-am-not-i-born-to-be-rich.md": {
-      "mtimeMs": 1790910842012.0012,
-      "hash": "16559deb0b3b2d3b3c477d35861a13258bd0eb6618fa72b822a34ffa61713ff6"
-    },
-    "notes/others/中国城镇住房-教育复合体中的代际财富转移：一个准国债分析框架.md": {
-      "mtimeMs": 1790910842012.07,
-      "hash": "e18256d40190cc3530995d8aaf641e89d0b49abf0bbc8a3b82e80f181f15c05b"
-    },
     "notes/others/方法/general_information_storage_means.md": {
       "mtimeMs": 1790910842011.7908,
       "hash": "9fcfcd1aa08226797691065f9657b22181686ea95562a6a0e55beba757818084"
@@ -1461,17 +1353,17 @@
       "mtimeMs": 1796471549861.805,
       "hash": "d3c3a433705bd0e0c7cf94e043e664c62dc95272c19773f9cf4a3fa42fc6f3a0"
     },
-    "notes/others/方法/yjr_meeting_notes.md": {
-      "mtimeMs": 1790910842012.0347,
-      "hash": "7c5f874afa6659a1de0291f33c7a580261892a530aff473ef6370771ff4b7327"
-    },
-    "notes/others/检讨.md": {
-      "mtimeMs": 1790910842012.2034,
-      "hash": "c2d72380279d9a81ba29f9034625cd7385ce2570ff84187ed236c05b16e00a46"
-    },
     "notes/文化课/物理/约化质量,资用能.md": {
       "mtimeMs": 1790910842012.233,
       "hash": "466e35243508934702cea3273a775b1dd506e8bd3f8837121b67769ab57839b1"
+    },
+    "notes/文化课/综合反思/2026.10=mid-term.examinaton.md": {
+      "mtimeMs": 1793975900894.5513,
+      "hash": "c42502fb6f78824dc261657b9862caabedc8df810c7408d8939f69cfbe94e9b1"
+    },
+    "notes/文化课/综合反思/yjr_meeting_notes.md": {
+      "mtimeMs": 1790910842012.0347,
+      "hash": "7c5f874afa6659a1de0291f33c7a580261892a530aff473ef6370771ff4b7327"
     }
   }
 }
