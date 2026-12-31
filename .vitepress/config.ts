@@ -116,14 +116,6 @@ const themeConfig: DefaultTheme.Config & { giscus?: GiscusConfig } = {
     ],
     sidebar: buildSidebar(process.cwd()),
     outline: { level: [2, 3] },
-    search: {
-        provider: "local",
-        options: {
-            miniSearch: {
-                searchOptions: { fuzzy: false },
-            },
-        },
-    },
     // sidebar entries auto-follow the notes tree; only set explicit
     // values if you want a fixed order or extra top-level links
     docFooter: { prev: "Previous", next: "Next" },

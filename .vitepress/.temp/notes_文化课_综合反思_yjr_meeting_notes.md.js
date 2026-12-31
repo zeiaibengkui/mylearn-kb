@@ -1,0 +1,19 @@
+import { ssrRenderAttrs } from "vue/server-renderer";
+import { useSSRContext } from "vue";
+import { _ as _export_sfc } from "./plugin-vue_export-helper.1tPrXgE0.js";
+const __pageData = JSON.parse('{"title":"YJR 学习方法总结","description":"","frontmatter":{"title":"YJR 学习方法总结","cato":"learn","labels":["social"],"time":"2026-06-29"},"headers":[{"level":2,"title":"个人经历","slug":"个人经历","link":"#个人经历","children":[]},{"level":2,"title":"总体","slug":"总体","link":"#总体","children":[{"level":3,"title":"学习态度","slug":"学习态度","link":"#学习态度","children":[]},{"level":3,"title":"名次","slug":"名次","link":"#名次","children":[]}]},{"level":2,"title":"语文","slug":"语文","link":"#语文","children":[{"level":3,"title":"非连文本","slug":"非连文本","link":"#非连文本","children":[]},{"level":3,"title":"小说/散文","slug":"小说-散文","link":"#小说-散文","children":[]},{"level":3,"title":"作文","slug":"作文","link":"#作文","children":[]}]},{"level":2,"title":"数学","slug":"数学","link":"#数学","children":[]},{"level":2,"title":"英语","slug":"英语","link":"#英语","children":[]},{"level":2,"title":"物理","slug":"物理","link":"#物理","children":[]},{"level":2,"title":"化学","slug":"化学","link":"#化学","children":[]},{"level":2,"title":"生物","slug":"生物","link":"#生物","children":[]}],"relativePath":"notes/文化课/综合反思/yjr_meeting_notes.md","filePath":"notes/文化课/综合反思/yjr_meeting_notes.md"}');
+const _sfc_main = { name: "notes/文化课/综合反思/yjr_meeting_notes.md" };
+function _sfc_ssrRender(_ctx, _push, _parent, _attrs, $props, $setup, $data, $options) {
+  _push(`<div${ssrRenderAttrs(_attrs)}><h2 id="个人经历" tabindex="-1">个人经历 <a class="header-anchor" href="#个人经历" aria-label="Permalink to &quot;个人经历&quot;">​</a></h2><p>小学一般，初中从年级六百多名到中考隐分，高中保持领先并学习物竞，考取北大计算机系。</p><h2 id="总体" tabindex="-1">总体 <a class="header-anchor" href="#总体" aria-label="Permalink to &quot;总体&quot;">​</a></h2><h3 id="学习态度" tabindex="-1">学习态度 <a class="header-anchor" href="#学习态度" aria-label="Permalink to &quot;学习态度&quot;">​</a></h3><ol><li>立足当下</li><li>热爱学习</li></ol><h3 id="名次" tabindex="-1">名次 <a class="header-anchor" href="#名次" aria-label="Permalink to &quot;名次&quot;">​</a></h3><p>从高二开始变难，变动机会大<br> 不必过分在意小进退，划分分数段</p><h2 id="语文" tabindex="-1">语文 <a class="header-anchor" href="#语文" aria-label="Permalink to &quot;语文&quot;">​</a></h2><h3 id="非连文本" tabindex="-1">非连文本 <a class="header-anchor" href="#非连文本" aria-label="Permalink to &quot;非连文本&quot;">​</a></h3><p>圈画重点<br> 概括、理解、应用</p><h3 id="小说-散文" tabindex="-1">小说/散文 <a class="header-anchor" href="#小说-散文" aria-label="Permalink to &quot;小说/散文&quot;">​</a></h3><p>两类题：</p><ol><li>生活经验，不必过分追究</li><li>套路</li></ol><h3 id="作文" tabindex="-1">作文 <a class="header-anchor" href="#作文" aria-label="Permalink to &quot;作文&quot;">​</a></h3><p>审题定生死，立意定高下。<br> 深度、广度。<br> 结构：学习年级优秀结构。</p><h2 id="数学" tabindex="-1">数学 <a class="header-anchor" href="#数学" aria-label="Permalink to &quot;数学&quot;">​</a></h2><h2 id="英语" tabindex="-1">英语 <a class="header-anchor" href="#英语" aria-label="Permalink to &quot;英语&quot;">​</a></h2><ul><li>单词</li><li>作文</li><li>练题</li></ul><h2 id="物理" tabindex="-1">物理 <a class="header-anchor" href="#物理" aria-label="Permalink to &quot;物理&quot;">​</a></h2><p>适当补充物理竞赛知识<br> 牛顿三定律，动能，动量</p><h2 id="化学" tabindex="-1">化学 <a class="header-anchor" href="#化学" aria-label="Permalink to &quot;化学&quot;">​</a></h2><h2 id="生物" tabindex="-1">生物 <a class="header-anchor" href="#生物" aria-label="Permalink to &quot;生物&quot;">​</a></h2><p>多背诵<br> 高一高二当天背，高三系统复习</p></div>`);
+}
+const _sfc_setup = _sfc_main.setup;
+_sfc_main.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("notes/文化课/综合反思/yjr_meeting_notes.md");
+  return _sfc_setup ? _sfc_setup(props, ctx) : void 0;
+};
+const yjr_meeting_notes = /* @__PURE__ */ _export_sfc(_sfc_main, [["ssrRender", _sfc_ssrRender]]);
+export {
+  __pageData,
+  yjr_meeting_notes as default
+};
